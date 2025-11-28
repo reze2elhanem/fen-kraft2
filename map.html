@@ -38,6 +38,7 @@
             left: 0;
             right: 0;
             bottom: 0;
+            touch-action: manipulation;
         }
 
         /* زر العودة */
@@ -48,24 +49,24 @@
             background: linear-gradient(135deg, var(--primary-gold) 0%, var(--dark-gold) 100%);
             border: none;
             color: var(--dark-brown);
-            padding: clamp(8px, 2vw, 12px) clamp(15px, 4vw, 25px);
+            padding: 12px 20px;
             border-radius: 25px;
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
             font-weight: bold;
-            z-index: 100;
+            z-index: 1000;
             font-family: 'Times New Roman', serif;
             border: 2px solid var(--light-beige);
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: clamp(0.9rem, 3vw, 1rem);
+            font-size: 16px;
             min-height: 44px;
         }
 
-        .back-button:hover, .back-button:active {
-            transform: translateY(-3px);
+        .back-button:active {
+            transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(212, 175, 55, 0.6);
         }
 
@@ -77,7 +78,7 @@
             width: 100%;
             height: 100%;
             background: var(--light-beige);
-            z-index: -2;
+            z-index: 1;
             transition: all 2s ease;
             display: flex;
             justify-content: center;
@@ -115,6 +116,7 @@
                 rgba(90, 57, 33, 0.05) 100%);
             opacity: 0;
             transition: opacity 2s ease;
+            z-index: 2;
         }
 
         .map-on .color-overlay {
@@ -130,15 +132,15 @@
             background: linear-gradient(135deg, var(--primary-gold) 0%, var(--dark-gold) 100%);
             border: none;
             color: var(--dark-brown);
-            padding: clamp(15px, 4vw, 20px) clamp(25px, 6vw, 40px);
-            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            padding: 20px 40px;
+            font-size: 1.8rem;
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.4s ease;
             box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
             font-weight: bold;
             letter-spacing: 1px;
-            z-index: 100;
+            z-index: 1000;
             font-family: 'Times New Roman', serif;
             border: 3px solid var(--light-beige);
             min-height: 60px;
@@ -149,24 +151,25 @@
             line-height: 1.2;
         }
 
-        .start-button:hover, .start-button:active {
-            transform: translate(-50%, -50%) scale(1.1);
+        .start-button:active {
+            transform: translate(-50%, -50%) scale(1.05);
             box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
         }
 
         .start-button.hidden {
             opacity: 0;
             pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.8);
         }
 
         /* أزرار المحافظات */
         .provinces-container {
-            position: absolute;
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: 10;
+            z-index: 100;
         }
 
         .province-btn {
@@ -182,17 +185,16 @@
             color: var(--dark-brown);
             font-family: 'Times New Roman', serif;
             overflow: hidden;
-            z-index: 20;
+            z-index: 200;
             border-radius: 15px;
             box-shadow: 0 8px 25px rgba(90, 57, 33, 0.2);
             border: 3px solid var(--brown);
-            padding: clamp(10px, 3vw, 20px);
+            padding: 15px;
             opacity: 0;
             transform: scale(0.8);
-            width: clamp(120px, 25vw, 170px);
-            height: clamp(120px, 25vw, 170px);
-            min-width: 100px;
-            min-height: 100px;
+            width: 150px;
+            height: 150px;
+            touch-action: manipulation;
         }
 
         .province-btn::before {
@@ -212,11 +214,11 @@
             transform: scale(1);
         }
 
-        .province-btn:hover::before, .province-btn:active::before {
+        .province-btn:active::before {
             opacity: 1;
         }
 
-        /* مواقع الأزرار - متجاوبة */
+        /* مواقع الأزرار */
         .alexandria-btn {
             top: 30%;
             left: 25%;
@@ -239,8 +241,8 @@
 
         .province-icon {
             color: var(--dark-brown);
-            font-size: clamp(2rem, 6vw, 3.5rem);
-            margin-bottom: 1vh;
+            font-size: 3rem;
+            margin-bottom: 8px;
             transition: all 0.3s ease;
         }
 
@@ -249,9 +251,9 @@
         }
 
         .province-name {
-            font-size: clamp(1rem, 3vw, 1.5rem);
+            font-size: 1.2rem;
             font-weight: bold;
-            margin-bottom: 0.5vh;
+            margin-bottom: 5px;
             text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
             z-index: 2;
             letter-spacing: 1px;
@@ -259,7 +261,7 @@
         }
 
         .province-desc {
-            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            font-size: 0.9rem;
             opacity: 0.9;
             text-align: center;
             line-height: 1.3;
@@ -267,20 +269,20 @@
             font-weight: 500;
         }
 
-        /* تأثيرات الـ Hover واللمس */
-        .province-btn:hover, .province-btn:active {
-            transform: translateY(-8px) scale(1.05);
-            z-index: 30;
+        /* تأثيرات اللمس */
+        .province-btn:active {
+            transform: translateY(-5px) scale(1.05);
+            z-index: 300;
             box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4);
             border: 3px solid var(--primary-gold);
         }
 
-        .luxor-btn:hover, .luxor-btn:active {
-            transform: translate(-50%, calc(-50% - 8px)) scale(1.05);
+        .luxor-btn:active {
+            transform: translate(-50%, calc(-50% - 5px)) scale(1.05);
         }
 
-        .province-btn:hover .province-icon, .province-btn:active .province-icon {
-            transform: scale(1.2);
+        .province-btn:active .province-icon {
+            transform: scale(1.1);
         }
 
         /* العنوان */
@@ -288,11 +290,11 @@
             position: fixed;
             top: max(20px, env(safe-area-inset-top));
             right: max(20px, env(safe-area-inset-right));
-            font-size: clamp(1.5rem, 5vw, 3rem);
+            font-size: 2.5rem;
             color: var(--dark-brown);
             text-shadow: 2px 2px 4px var(--primary-gold);
             font-family: 'Times New Roman', serif;
-            z-index: 50;
+            z-index: 1000;
             letter-spacing: 2px;
             font-weight: bold;
             text-align: right;
@@ -301,12 +303,12 @@
 
         .page-subtitle {
             position: fixed;
-            top: max(60px, calc(env(safe-area-inset-top) + 40px));
+            top: max(70px, calc(env(safe-area-inset-top) + 50px));
             right: max(20px, env(safe-area-inset-right));
-            font-size: clamp(0.9rem, 3vw, 1.3rem);
+            font-size: 1.1rem;
             color: var(--brown);
             font-family: 'Times New Roman', serif;
-            z-index: 50;
+            z-index: 1000;
             opacity: 0.9;
             letter-spacing: 1px;
             text-align: right;
@@ -320,12 +322,12 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 5;
+            z-index: 50;
         }
 
         .particle {
             position: absolute;
-            font-size: 5vw;
+            font-size: 24px;
             opacity: 0;
             animation: floatParticle 20s infinite linear;
             color: var(--primary-gold);
@@ -370,18 +372,51 @@
             height: 100%;
             background: radial-gradient(circle, transparent 10%, rgba(212, 175, 55, 0.4) 100%);
             opacity: 0;
-            z-index: 100;
+            z-index: 2000;
             pointer-events: none;
             transition: opacity 1s ease;
         }
 
         /* تحسينات للشاشات الصغيرة */
-        @media (max-width: 480px) {
+        @media (max-width: 768px) {
+            .province-btn {
+                width: 120px;
+                height: 120px;
+                padding: 10px;
+            }
+
+            .province-icon {
+                font-size: 2rem;
+            }
+
+            .province-name {
+                font-size: 1rem;
+            }
+
+            .province-desc {
+                font-size: 0.8rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .page-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .start-button {
+                font-size: 1.4rem;
+                padding: 15px 30px;
+            }
+
             .map-image {
                 width: 95%;
                 height: 60%;
             }
-            
+        }
+
+        @media (max-width: 480px) {
             .alexandria-btn {
                 top: 25%;
                 left: 15%;
@@ -395,23 +430,22 @@
                 top: 25%;
                 left: 75%;
             }
-            
-            .page-title {
-                top: max(15px, env(safe-area-inset-top));
-                right: max(15px, env(safe-area-inset-right));
-            }
-            
-            .page-subtitle {
-                top: max(50px, calc(env(safe-area-inset-top) + 35px));
-                right: max(15px, env(safe-area-inset-right));
-            }
-        }
 
-        /* تحسينات للشاشات الكبيرة */
-        @media (min-width: 1200px) {
-            .map-image {
-                width: 80%;
-                height: 80%;
+            .province-btn {
+                width: 100px;
+                height: 100px;
+            }
+
+            .province-icon {
+                font-size: 1.5rem;
+            }
+
+            .province-name {
+                font-size: 0.9rem;
+            }
+
+            .province-desc {
+                font-size: 0.7rem;
             }
         }
 
@@ -425,7 +459,7 @@
 </head>
 <body>
     <!-- زر العودة -->
-    <button class="back-button" onclick="goBack()">
+    <button class="back-button" id="backButton">
         <i class="fas fa-arrow-left"></i>
         العودة
     </button>
@@ -475,6 +509,7 @@
 
     <script>
         // العناصر الرئيسية
+        const backButton = document.getElementById('backButton');
         const startButton = document.getElementById('startButton');
         const mapContainer = document.getElementById('mapContainer');
         const alexandriaBtn = document.getElementById('alexandriaBtn');
@@ -510,6 +545,7 @@
 
         // تفعيل الخريطة
         function activateMap() {
+            console.log('تفعيل الخريطة...');
             isMapOn = true;
             
             // إخفاء زر البداية
@@ -523,16 +559,19 @@
                 setTimeout(() => {
                     alexandriaBtn.classList.add('on');
                     alexandriaBtn.style.animation = 'fadeInUp 0.8s ease forwards';
+                    console.log('زر الإسكندرية مفعل');
                 }, 300);
                 
                 setTimeout(() => {
                     luxorBtn.classList.add('on');
                     luxorBtn.style.animation = 'fadeInUp 0.8s ease forwards';
+                    console.log('زر الأقصر مفعل');
                 }, 500);
                 
                 setTimeout(() => {
                     cairoBtn.classList.add('on');
                     cairoBtn.style.animation = 'fadeInUp 0.8s ease forwards';
+                    console.log('زر القاهرة مفعل');
                 }, 700);
                 
                 // تأثير الانتقال
@@ -546,7 +585,122 @@
 
         // تحديد محافظة
         function selectProvince(province) {
-            if (!isMapOn) return;
+            if (!isMapOn) {
+                console.log('الخريطة غير مفعلة بعد');
+                return;
+            }
+            
+            console.log('تم اختيار محافظة:', province);
             
             // تأثير الانتقال
-            transitionEffect.style.opacity = '0.
+            transitionEffect.style.opacity = '0.5';
+            setTimeout(() => {
+                transitionEffect.style.opacity = '0';
+            }, 800);
+            
+            // الانتقال للصفحة التالية
+            setTimeout(() => {
+                switch(province) {
+                    case 'alexandria':
+                        console.log('الانتقال إلى صفحة الإسكندرية');
+                        window.location.href = 'alexandria.html';
+                        break;
+                    case 'luxor':
+                        console.log('الانتقال إلى صفحة الأقصر');
+                        window.location.href = 'luxor.html';
+                        break;
+                    case 'cairo':
+                        console.log('الانتقال إلى صفحة القاهرة');
+                        window.location.href = 'cairo.html';
+                        break;
+                    default:
+                        console.log('محافظة غير معروفة:', province);
+                }
+            }, 1000);
+        }
+
+        // إصلاح ارتفاع الشاشة على الموبايل
+        function setAppHeight() {
+            const doc = document.documentElement;
+            doc.style.setProperty('--app-height', `${window.innerHeight}px`);
+        }
+
+        // تهيئة الأحداث
+        function initEvents() {
+            console.log('تهيئة الأحداث...');
+            
+            // زر العودة
+            backButton.addEventListener('click', goBack);
+            backButton.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                goBack();
+            });
+
+            // زر البداية
+            startButton.addEventListener('click', activateMap);
+            startButton.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                activateMap();
+            });
+
+            // أزرار المحافظات
+            const provinceButtons = [
+                { element: alexandriaBtn, province: 'alexandria' },
+                { element: luxorBtn, province: 'luxor' },
+                { element: cairoBtn, province: 'cairo' }
+            ];
+
+            provinceButtons.forEach(btn => {
+                // حدث النقر
+                btn.element.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    selectProvince(btn.province);
+                });
+
+                // حدث اللمس
+                btn.element.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    selectProvince(btn.province);
+                });
+
+                // منع السلوك الافتراضي
+                btn.element.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                });
+            });
+
+            console.log('تم تهيئة جميع الأحداث');
+        }
+
+        // بدء التطبيق
+        function initApp() {
+            console.log('بدء التطبيق...');
+            
+            // إصلاح ارتفاع الشاشة
+            setAppHeight();
+            window.addEventListener('resize', setAppHeight);
+            window.addEventListener('orientationchange', setAppHeight);
+            
+            // تهيئة الجسيمات
+            createParticles();
+            
+            // تهيئة الأحداث
+            initEvents();
+            
+            // اختبار الأزرار
+            console.log('زر البداية:', startButton);
+            console.log('زر الإسكندرية:', alexandriaBtn);
+            console.log('زر الأقصر:', luxorBtn);
+            console.log('زر القاهرة:', cairoBtn);
+            
+            console.log('التطبيق جاهز للاستخدام');
+        }
+
+        // تشغيل التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', initApp);
+        window.addEventListener('load', initApp);
+    </script>
+</body>
+</html>
